@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samarth Insurance & Investments - Bhagwan Kothavade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(rgba(0, 40, 85, 0.85), rgba(0, 60, 120, 0.85)),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23003d82" width="1200" height="600"/><path fill="%23004c9e" opacity="0.3" d="M0 300l50-16.7c50-16.6 150-50 250-50 100 0 200 33.4 300 50 100 16.7 200 16.7 300 0 100-16.6 200-50 250-66.6l50-16.7V600H0z"/></svg>') center/cover;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .header .advisor-name {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #003d82;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .service-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .service-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #003d82;
+        }
+
+        .service-desc {
+            font-size: 15px;
+            color: #666;
+            margin-left: 55px;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-box, .appointment-box {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .contact-box h3, .appointment-box h3 {
+            color: #003d82;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .contact-item strong {
+            color: #003d82;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0052a3;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #003d82;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .header .advisor-name {
+                font-size: 24px;
+            }
+
+            .header .subtitle {
+                font-size: 18px;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Samarth Insurance & Investments</h1>
+        <div class="advisor-name">Bhagwan Kothavade</div>
+        <div class="subtitle">Insurance & Investment Advisor – Since 1996</div>
+    </header>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Us</h2>
+            <p class="about-text">
+                With nearly three decades of dedicated service since 1996, Samarth Insurance & Investments has been a trusted partner for individuals, families, and small businesses across India. Led by Bhagwan Kothavade, we believe in building lasting relationships based on trust, transparency, and personalized guidance. Our mission is to help you achieve long-term financial security through sound investment strategies and comprehensive insurance protection.
+            </p>
+            <p class="about-text">
+                We understand that every client has unique needs and goals. That's why we take the time to listen, understand your circumstances, and recommend solutions that truly serve your best interests. Whether you're planning for your family's future, protecting your business, or building wealth for retirement, we're here to guide you every step of the way with integrity and expertise.
+            </p>
+        </section>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            
+            <div class="service-item">
+                <div class="service-header">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-title">Mutual Funds</div>
+                </div>
+                <div class="service-desc">Systematic investment plans and portfolio management for long-term wealth creation and financial goal achievement.</div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-header">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-title">Life Insurance</div>
+                </div>
+                <div class="service-desc">Comprehensive life protection plans to secure your family's financial future and provide peace of mind.</div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-header">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12H18L15 21L9 3L6 12H2" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-title">Health Insurance</div>
+                </div>
+                <div class="service-desc">Medical and hospitalization coverage to protect you and your family from rising healthcare costs.</div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-header">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-title">Vehicle Insurance</div>
+                </div>
+                <div class="service-desc">Comprehensive and third-party insurance for two-wheelers and four-wheelers with competitive premiums.</div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-header">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 9H21" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 21V9" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="service-title">Industrial / Business Insurance</div>
+                </div>
+                <div class="service-desc">Tailored insurance solutions for businesses including property, liability, and employee coverage.</div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-section">
+                <div class="contact-box">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <strong>Phone</strong>
+                        +91 98765 43210
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        bhagwan@samarthinsurance.in
+                    </div>
+                    <div class="contact-item">
+                        <strong>Address</strong>
+                        Shop No. 12, Pimple Saudagar,<br>
+                        Pune, Maharashtra 411027
+                    </div>
+                    <div class="contact-buttons">
+                        <button class="btn btn-primary" onclick="downloadVCard()">Save Contact</button>
+                        <a href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20insurance%20and%20investment%20services." class="btn btn-whatsapp" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="appointment-box">
+                    <h3>Book Appointment</h3>
+                    <form id="appointmentForm" onsubmit="submitAppointment(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Samarth Insurance & Investments. All rights reserved.</p>
+        <p>Serving clients with trust and integrity since 1996</p>
+    </footer>
+
+    <script>
+        function downloadVCard() {
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Bhagwan Kothavade
+ORG:Samarth Insurance & Investments
+TITLE:Insurance & Investment Advisor
+TEL;TYPE=CELL:+919876543210
+EMAIL:bhagwan@samarthinsurance.in
+ADR;TYPE=WORK:;;Shop No. 12, Pimple Saudagar;Pune;Maharashtra;411027;India
+NOTE:Insurance & Investment Advisor since 1996
+END:VCARD`;
+
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Bhagwan_Kothavade_Contact.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function submitAppointment(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const mobile = document.getElementById('mobile').value;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+
+            const formattedDate = new Date(date).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            let whatsappMessage = `*Appointment Request*%0A%0A`;
+            whatsappMessage += `*Name:* ${encodeURIComponent(name)}%0A`;
+            whatsappMessage += `*Mobile:* ${mobile}%0A`;
+            whatsappMessage += `*Preferred Date:* ${encodeURIComponent(formattedDate)}%0A`;
+            
+            if (message.trim()) {
+                whatsappMessage += `*Message:* ${encodeURIComponent(message)}%0A`;
+            }
+
+            const whatsappUrl = `https://wa.me/919876543210?text=${whatsappMessage}`;
+            window.open(whatsappUrl, '_blank');
+            
+            document.getElementById('appointmentForm').reset();
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    </script>
+</body>
+</html>
